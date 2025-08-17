@@ -1,0 +1,53 @@
+import string
+
+def password_strength(password): score = 0 tips = []
+
+# length
+if len(password) >= 16:
+    score += 4
+elif len(password) >= 12:
+    score += 3
+elif len(password) >= 8:
+    score += 2
+elif len(password) >= 6:
+    score += 1
+else:
+    tips.append("Password too short (use at least 12 characters).")
+
+# lowercase
+if any(c.islower() for c in password):
+    score += 1
+else:
+    tips.append("Add lowercase letters (a-z).")
+
+# uppercase
+if any(c.isupper() for c in password):
+    score += 1
+else:
+    tips.append("Add uppercase letters (A-Z).")
+
+# digits
+if any(c.isdigit() for c in password):
+    score += 1
+else:
+    tips.append("Add digits (0-9).")
+
+# symbols
+if any(c in string.punctuation for c in password):
+    score += 1
+else:
+    tips.append("Add symbols like !@#$%^&*.")
+
+# uniqueness (bonus if many unique chars)
+if len(set(password)) > len(password) * 0.7:
+    score += 1
+
+# clamp score
+if score > 10:
+    score = 10
+
+return score, tips
+
+test
+
+pw = input("Enter password: ") score, tips = password_strength(pw) print(f"\nScore: {score}/10") if tips: print("Suggestions:") for t in tips: print("-", t)
